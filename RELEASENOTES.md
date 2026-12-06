@@ -2,6 +2,7 @@
 
 
 
+* `mulle_vararg_push_integer` now only promotes types smaller than `int` (as C does) and stores larger types as themselves. This removes the `-Woverflow` warning when pushing large constants such as `uint64_t`, and avoids an unsigned to signed conversion of the value; the buffer layout is unchanged for all standard integer types
 * `add_subdirectory` consumers now again inherit the library include directory, so `#include `<mulle-core/mulle-core.h>`` resolves without extra setup
 * whole-archive force-linking now requires CMake 3.30, preventing generate failures on CMake 3.24-3.29
 

@@ -146,8 +146,10 @@ slot).
 
 `mulle_vararg_push_integer( ap, type, value)`
 
-Push an integer **value** of **type** into the buffer. Small types are stored
-in an `int`-sized slot (C promotion).
+Push an integer **value** of **type** into the buffer. Types smaller than
+`int` (e.g. `char`, `short`) are stored in an `int`-sized slot, following the
+C promotion rules. Types of `int` size or larger are stored as themselves, so
+no lossy or signedness changing conversion happens on the way in.
 
 
 ### `mulle_vararg_push_fp`
