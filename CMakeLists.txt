@@ -1,6 +1,6 @@
 cmake_minimum_required( VERSION 3.13...99.99)
 
-project( mulle-vararg VERSION 1.2.3 LANGUAGES C)
+project( mulle-vararg VERSION 1.2.4 LANGUAGES C)
 
 #
 # The library advertises ANSI/ISO C (see the "std" and "apis" badges in the

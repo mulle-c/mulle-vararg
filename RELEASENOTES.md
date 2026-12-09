@@ -1,3 +1,16 @@
+### 1.2.4
+
+
+* ``mulle_vararg_push_integer`` now stores only types smaller than `int` in an `int`-sized slot; `int`-sized and larger types keep their own type, size and alignment.
+* ``mulle_vararg_sizeof_integer`/`mulle_vararg_alignof_integer`` and ``mulle_vararg_next_integer`` follow the same rule, keeping writer and reader in agreement and avoiding a change of signedness or representation.
+* Documented the corrected promotion behavior in the API table of contents.
+
+
+
+* ``mulle_vararg_push_integer`` now follows C promotion rules exactly: types smaller than `int` (e.g. `char`, `short`) are stored in an `int` slot, while `int`-sized and larger types are stored as themselves
+* no more `-Woverflow` warning when pushing large constants such as ``uint64_t`,` and no unsigned-to-signed conversion of the value on the way in
+* buffer layout is unchanged for all standard integer types, so writer and reader stay in agreement
+
 ### 1.2.3
 
 
