@@ -1,6 +1,7 @@
 ### 1.2.4
 
 
+
 * ``mulle_vararg_push_integer`` now stores only types smaller than `int` in an `int`-sized slot; `int`-sized and larger types keep their own type, size and alignment.
 * ``mulle_vararg_sizeof_integer`/`mulle_vararg_alignof_integer`` and ``mulle_vararg_next_integer`` follow the same rule, keeping writer and reader in agreement and avoiding a change of signedness or representation.
 * Documented the corrected promotion behavior in the API table of contents.
